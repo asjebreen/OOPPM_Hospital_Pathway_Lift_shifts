@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This directory contains the validation scripts for the SQL tables used in the PhD thesis on outcome-oriented predictive process monitoring (OOPPM) in healthcare.
+This directory contains the validation scripts for the Data Layer SQL tables used in the  Predicting Hospital Pathway Left Shifts: An Evaluation of ICU and Surgical-Care Returns paper.
 
 The table-creation SQL files and the validation SQL files are deliberately kept separate. The recommended reproducibility workflow is:
 
@@ -23,8 +23,6 @@ For example:
 common_patient_history.sql
 common_patient_history_validation.sql
 ```
-
-The one naming exception in the creation layer is the Elixhauser implementation: the authorised creation script may be named `common_elixhauser_comorbidity.sql`, while the physical output table is `hosp.elixhauser`. In accordance with the validation naming convention, its validation file is therefore `elixhauser_validation.sql`.
 
 ---
 
@@ -277,7 +275,7 @@ Reference results:
 Create:
 
 ```text
-common_elixhauser_comorbidity.sql
+common_elixhauser.sql
 ```
 
 Target table:
@@ -289,7 +287,7 @@ mimic-iv-412215.hosp.elixhauser
 Then validate:
 
 ```text
-elixhauser_validation.sql
+common_elixhauser_validation.sql
 ```
 
 Implementation:
@@ -762,7 +760,7 @@ sql/
 │   ├── common_diagnosis_categories_chronic.sql
 │   ├── common_patient_demographics.sql
 │   ├── common_patient_history.sql
-│   └── common_elixhauser_comorbidity.sql
+│   └── common_elixhauser.sql
 ├── derived/
 │   ├── derived_ventilator_setting.sql
 │   ├── derived_oxygen_delivery.sql
@@ -783,7 +781,7 @@ validation/
 ├── common_diagnosis_categories_chronic_validation.sql
 ├── common_patient_demographics_validation.sql
 ├── common_patient_history_validation.sql
-├── elixhauser_validation.sql
+├── common_elixhauser_validation.sql
 ├── derived_ventilator_setting_validation.sql
 ├── derived_oxygen_delivery_validation.sql
 ├── derived_ventilation_status_validation.sql
